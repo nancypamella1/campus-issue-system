@@ -1,8 +1,18 @@
 const mysql = require('mysql2/promise');
+const fs = require('node:fs');
 
-const ssl = process.env.DB_SSL === 'true'
-  ? { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' }
-  : undefined;
+let ssl;
+if (process.env.DB_SSL === 'true') {
+  const caPath = process.env.DB_SSL_CA_PATH;
+  if (!caPath) {
+    throw new Error('DB_SSL_CA_PATH is required when DB_SSL=true');
+  }
+
+  ssl = {
+    ca: fs.readFileSync(caPath),
+    rejectUnauthorized: true
+  };
+}
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
