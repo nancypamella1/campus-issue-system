@@ -2,6 +2,8 @@
 
 CIRMS is a RESTful Node.js and Express.js API for reporting, assigning, tracking, and resolving campus infrastructure issues. The project uses MySQL/MariaDB and supports student, staff, technician, and administrator roles.
 
+GitHub repository: [nancypamella1/campus-issue-system](https://github.com/nancypamella1/campus-issue-system)
+
 ## Technologies
 
 - Node.js 24

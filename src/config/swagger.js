@@ -55,8 +55,16 @@ const options = {
           properties: {
             full_name: { type: 'string', minLength: 2, maxLength: 150, description: '2-150 characters after trimming.', example: 'Jordan Lee' },
             email: { type: 'string', format: 'email', description: 'Valid email address; trimmed and normalized.', example: 'jordan.lee@example.edu' },
-            password: { type: 'string', format: 'password', minLength: 8, maxLength: 72, description: '8-72 characters.', example: 'NewStrongPass123' },
+            password: { type: 'string', format: 'password', minLength: 8, maxLength: 72, description: '8-72 characters.', example: '<new-password>' },
             role: { type: 'string', enum: ['student', 'staff', 'technician', 'admin'], description: 'Only administrators can change roles.', example: 'technician' }
+          }
+        },
+        CategoryRequest: {
+          type: 'object',
+          required: ['name'],
+          properties: {
+            name: { type: 'string', minLength: 2, maxLength: 100, description: 'Required; 2-100 characters after trimming.', example: 'Audio Visual' },
+            description: { type: 'string', maxLength: 500, description: 'Optional; up to 500 characters after trimming. An empty value is stored as null.', example: 'Projectors, smart boards, speakers, and teaching equipment' }
           }
         },
         AssignmentCreateRequest: {
@@ -80,7 +88,7 @@ const options = {
           required: ['email', 'password'],
           properties: {
             email: { type: 'string', format: 'email', example: 'jane.doe@example.com' },
-            password: { type: 'string', format: 'password', minLength: 1, example: 'StrongPass123' }
+            password: { type: 'string', format: 'password', minLength: 1, example: '<your-password>' }
           }
         },
         RegisterRequest: {
@@ -89,7 +97,7 @@ const options = {
           properties: {
             full_name: { type: 'string', minLength: 2, maxLength: 150, example: 'Jane Doe' },
             email: { type: 'string', format: 'email', example: 'jane.doe@example.com' },
-            password: { type: 'string', format: 'password', minLength: 8, maxLength: 72, example: 'StrongPass123' },
+            password: { type: 'string', format: 'password', minLength: 8, maxLength: 72, example: '<choose-a-password>' },
             role: { type: 'string', enum: ['student', 'staff'], default: 'student', example: 'student' }
           }
         },
@@ -123,7 +131,7 @@ const options = {
                 example: {
                   full_name: 'Jane Doe',
                   email: 'jane.doe@example.com',
-                  password: 'StrongPass123',
+                  password: '<choose-a-password>',
                   role: 'student'
                 }
               }
@@ -149,7 +157,7 @@ const options = {
                 schema: { $ref: '#/components/schemas/LoginRequest' },
                 example: {
                   email: 'jane.doe@example.com',
-                  password: 'StrongPass123'
+                  password: '<your-password>'
                 }
               }
             }
@@ -193,11 +201,57 @@ const options = {
       },
       '/api/categories': {
         get: { tags: ['Categories'], summary: 'List categories', responses: { 200: { description: 'Categories' } } },
-        post: { tags: ['Categories'], summary: 'Create category (admin)', responses: { 201: { description: 'Created' }, 403: { description: 'Forbidden' } } }
+        post: {
+          tags: ['Categories'],
+          summary: 'Create category (admin)',
+          description: 'Requires administrator authentication. name is required; description is optional.',
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/CategoryRequest' },
+                example: {
+                  name: 'Audio Visual',
+                  description: 'Projectors, smart boards, speakers, and teaching equipment'
+                }
+              }
+            }
+          },
+          responses: {
+            201: { description: 'Created' },
+            400: { description: 'Validation failed', content: { 'application/json': { schema: { $ref: '#/components/schemas/ErrorResponse' } } } },
+            401: { description: 'Authentication required or token invalid' },
+            403: { description: 'Administrator role required' }
+          }
+        }
       },
       '/api/categories/{id}': {
         get: { tags: ['Categories'], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'Category' }, 404: { description: 'Not found' } } },
-        put: { tags: ['Categories'], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'Updated' } } },
+        put: {
+          tags: ['Categories'],
+          summary: 'Update category (admin)',
+          description: 'Requires administrator authentication. name is required; description is optional.',
+          parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer', minimum: 1 } }],
+          requestBody: {
+            required: true,
+            content: {
+              'application/json': {
+                schema: { $ref: '#/components/schemas/CategoryRequest' },
+                example: {
+                  name: 'Audio Visual',
+                  description: 'Projectors, smart boards, speakers, and teaching equipment'
+                }
+              }
+            }
+          },
+          responses: {
+            200: { description: 'Updated' },
+            400: { description: 'Validation failed', content: { 'application/json': { schema: { $ref: '#/components/schemas/ErrorResponse' } } } },
+            401: { description: 'Authentication required or token invalid' },
+            403: { description: 'Administrator role required' },
+            404: { description: 'Category not found' }
+          }
+        },
         delete: { tags: ['Categories'], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { 200: { description: 'Deleted' }, 409: { description: 'Category in use' } } }
       },
       '/api/reports': {

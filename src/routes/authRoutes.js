@@ -21,7 +21,7 @@ const { authenticate } = require('../middleware/auth');
  *           example:
  *             full_name: Jane Doe
  *             email: jane.doe@example.com
- *             password: StrongPass123
+ *             password: "<choose-a-password>"
  *             role: student
  *     responses:
  *       201:
@@ -49,7 +49,7 @@ router.post('/register', validators.register, validate, asyncHandler(auth.regist
  *             $ref: '#/components/schemas/LoginRequest'
  *           example:
  *             email: jane.doe@example.com
- *             password: StrongPass123
+ *             password: "<your-password>"
  *     responses:
  *       200:
  *         description: Authenticated successfully
