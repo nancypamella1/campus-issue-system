@@ -1,0 +1,118 @@
+{
+  "info": {
+    "name": "CIRMS API",
+    "description": "Campus Issue Reporting and Management System collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health", "auth": { "type": "noauth" } }
+    },
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/register",
+        "auth": { "type": "noauth" },
+        "body": { "mode": "raw", "raw": "{\n  \"full_name\": \"Test Student\",\n  \"email\": \"student@example.com\",\n  \"password\": \"TestPassword123\",\n  \"role\": \"student\"\n}" }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/auth/login",
+        "auth": { "type": "noauth" },
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"student@example.com\",\n  \"password\": \"TestPassword123\"\n}" }
+      }
+    },
+    {
+      "name": "Profile",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/profile" }
+    },
+    {
+      "name": "List Categories",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/categories" }
+    },
+    {
+      "name": "Create Category",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/categories",
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Security\",\n  \"description\": \"Campus security maintenance\"\n}" }
+      }
+    },
+    {
+      "name": "Create Report",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/reports",
+        "body": { "mode": "raw", "raw": "{\n  \"category_id\": 1,\n  \"title\": \"Broken laboratory computer\",\n  \"description\": \"Computer number 12 does not start or display any output.\",\n  \"location\": \"Computer Laboratory A\",\n  \"priority\": \"high\"\n}" }
+      }
+    },
+    {
+      "name": "List Reports",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/reports?page=1&limit=20" }
+    },
+    {
+      "name": "Get Report",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/reports/1" }
+    },
+    {
+      "name": "Update Report",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/reports/1",
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated issue title\"\n}" }
+      }
+    },
+    {
+      "name": "Delete Report",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/reports/1" }
+    },
+    {
+      "name": "Assign Technician",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/assignments",
+        "body": { "mode": "raw", "raw": "{\n  \"report_id\": 1,\n  \"technician_id\": 2\n}" }
+      }
+    },
+    {
+      "name": "List Assignments",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/assignments" }
+    },
+    {
+      "name": "Update Report Status",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/reports/1/status",
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"in_progress\",\n  \"comment\": \"The technician has started diagnosis\"\n}" }
+      }
+    },
+    {
+      "name": "Get Report History",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/reports/1/history" }
+    },
+    {
+      "name": "List Users",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/users" }
+    }
+  ]
+}

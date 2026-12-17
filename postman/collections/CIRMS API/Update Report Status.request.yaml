@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/reports/1/status"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "status": "in_progress",
+      "comment": "The technician has started diagnosis"
+    }
+order: 14000

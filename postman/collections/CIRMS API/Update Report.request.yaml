@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/reports/1"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "title": "Updated issue title"
+    }
+order: 10000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{baseUrl}}/api/assignments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "report_id": 1,
+      "technician_id": 2
+    }
+order: 12000
